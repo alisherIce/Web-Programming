@@ -1,10 +1,10 @@
 # Week 13 · React Forms
 
-This page implements the lecture's Student Profile Editor and Multi-Step Registration exercises as a static React 18 page.
+The Monday assignment implements the lecture's Student Profile Editor and Multi-Step Registration exercises as a static React 18 page.
 
 ## Open the page
 
-Open `index.html` in a browser while connected to the internet. React 18 and Babel load from public CDNs; no npm install or build step is needed.
+Open `index.html` for the Week 13 assignment link, or open `week13-01-monday.html` directly. React 18 and Babel load from public CDNs; no npm install or build step is needed.
 
 ## Before submitting
 
