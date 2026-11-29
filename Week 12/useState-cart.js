@@ -95,7 +95,52 @@ function ShoppingCart() {
         <p className="message" role="status">{notice}</p>
         <p className="muted" style={{ fontSize: ".78rem" }}>Your cart is saved in this browser on this device.</p>
       </aside>
+      <CounterHistory />
     </div>
+  );
+}
+
+function CounterHistory() {
+  const [count, setCount] = useState(0);
+  const [history, setHistory] = useState([0]);
+  const current = React.useRef(0);
+
+  function record(next) {
+    current.current = next;
+    setCount(next);
+    setHistory((previous) => [...previous, next].slice(-5));
+  }
+
+  function change(delta) {
+    record(current.current + delta);
+  }
+
+  function undo() {
+    if (history.length < 2) return;
+    const nextHistory = history.slice(0, -1);
+    const previousValue = nextHistory[nextHistory.length - 1];
+    current.current = previousValue;
+    setCount(previousValue);
+    setHistory(nextHistory);
+  }
+
+  return (
+    <section className="panel counter-panel" aria-labelledby="counter-title">
+      <div className="panel-heading"><h2 id="counter-title">Counter with history</h2><span className="mono">USESTATE</span></div>
+      <p className="counter-intro">Each action records the next value. Keep the latest five, then undo the last change.</p>
+      <output className="counter-value" aria-live="polite" aria-label={`Current count ${count}`}>{count}</output>
+      <div className="counter-actions" aria-label="Counter actions">
+        <button className="btn primary" type="button" onClick={() => change(1)} aria-label="Increase by one">+1</button>
+        <button className="btn" type="button" onClick={() => change(-1)} aria-label="Decrease by one">−1</button>
+        <button className="btn" type="button" onClick={() => record(0)}>Reset</button>
+        <button className="btn" type="button" onClick={undo} disabled={history.length < 2}>Undo</button>
+      </div>
+      <h3 className="history-heading">History <span>(latest five)</span></h3>
+      <ol className="history-list" aria-label="Recent counter values">
+        {history.map((value, index) => <li key={`${index}-${value}`} aria-current={index === history.length - 1 ? "step" : undefined}>{value}</li>)}
+      </ol>
+      <p className="counter-hint" role="status">Undo restores the value immediately before the latest action.</p>
+    </section>
   );
 }
 

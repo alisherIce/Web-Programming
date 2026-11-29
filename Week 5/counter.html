@@ -14,6 +14,7 @@
     button:hover { transform:translateY(-2px); }
     .hint { color:var(--muted); }
   </style>
+  <link rel="stylesheet" href="../assets/archive-theme.css?v=20261129-full-archive">
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -46,5 +47,6 @@
     document.querySelector("#decrease").addEventListener("click", () => { count -= 1; renderCount(); });
     document.querySelector("#reset").addEventListener("click", () => { count = 0; renderCount(); });
   </script>
+<script src="../theme.js" defer></script>
 </body>
 </html>

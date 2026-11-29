@@ -1,0 +1,179 @@
+:root {
+  --archive-forest: #1f3d2b;
+  --archive-sand: #e8dcc4;
+  --archive-purple: #8b5cf6;
+  --archive-page-bg: #1f3d2b;
+  --archive-page-ink: #e8dcc4;
+  --archive-surface: #e8dcc4;
+  --archive-surface-ink: #1f3d2b;
+}
+html[data-theme="sand"] {
+  --archive-page-bg: #e8dcc4;
+  --archive-page-ink: #1f3d2b;
+  --archive-surface: #1f3d2b;
+  --archive-surface-ink: #e8dcc4;
+}
+body:not([data-lesson-colors]) {
+  isolation: isolate;
+  background: var(--archive-page-bg) !important;
+  color: var(--archive-page-ink) !important;
+  color-scheme: light;
+}
+body:not([data-lesson-colors])::before,
+body:not([data-lesson-colors])::after {
+  position: fixed;
+  z-index: -1;
+  display: block;
+  width: clamp(6rem, 17vw, 13rem);
+  aspect-ratio: 1;
+  background: var(--archive-purple);
+  opacity: .09;
+  pointer-events: none;
+  content: "";
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+body:not([data-lesson-colors])::before {
+  top: 13vh;
+  right: clamp(.8rem, 4vw, 4rem);
+  -webkit-mask-image: url("/Web-Programming/assets/archive-background/instagram.png");
+  mask-image: url("/Web-Programming/assets/archive-background/instagram.png");
+}
+body:not([data-lesson-colors])::after {
+  bottom: 7vh;
+  left: clamp(.8rem, 4vw, 4rem);
+  -webkit-mask-image: url("/Web-Programming/assets/archive-background/google.png");
+  mask-image: url("/Web-Programming/assets/archive-background/google.png");
+}
+body:not([data-lesson-colors]) :is(nav, .bar, .site-nav, .topbar, .site-header, .site-footer, footer) {
+  border-color: var(--archive-purple) !important;
+  background-color: var(--archive-page-bg) !important;
+  color: var(--archive-page-ink) !important;
+}
+body:not([data-lesson-colors]) :is(nav, .bar, .site-nav, .topbar, .site-header, .site-footer, footer) a {
+  color: var(--archive-page-ink) !important;
+}
+body:not([data-lesson-colors]) :is(h1, h2, h3, h4, p, li, label, legend, small, strong, summary, figcaption) {
+  color: inherit;
+  border-color: var(--archive-purple);
+}
+body:not([data-lesson-colors]) :is(.card, .panel, .item, .task, .assignment-link, .row, .note, .explain > article, .w13-card, .w13-checklist, .lesson-card, .project-card, .weather-card) :is(h1, h2, h3, h4, p, li, label, legend, small, strong, summary, figcaption) { color: var(--archive-surface-ink) !important; }
+body:not([data-lesson-colors]) :is(main > section, article, aside, figure, blockquote, .card, .panel, .item, .task, .assignment-link, .row, .note, .explain > article, .w13-card, .w13-checklist, .lesson-card, .project-card, .weather-card, .weather-panel, .weather-main, .weather-message, .weather-metrics > div, .weather-state, fieldset) {
+  border-color: rgba(31, 61, 43, .24) !important;
+  background-color: var(--archive-surface) !important;
+  color: var(--archive-surface-ink) !important;
+}
+body:not([data-lesson-colors]) a {
+  color: var(--archive-page-ink) !important;
+  text-decoration-color: var(--archive-purple);
+}
+body:not([data-lesson-colors]) :is(.card, .panel, .item, .task, .assignment-link, .row, .note, .explain > article, .w13-card, .w13-checklist, .lesson-card, .project-card) a {
+  color: var(--archive-surface-ink) !important;
+}
+body:not([data-lesson-colors]) :is(.arrow, .go, .assignment-arrow) {
+  color: var(--archive-surface-ink);
+  text-decoration-color: var(--archive-purple);
+}
+body:not([data-lesson-colors]) :is(button, input[type="button"], input[type="submit"], .button, .btn) {
+  border-color: var(--archive-purple) !important;
+  background-color: var(--archive-page-bg) !important;
+  color: var(--archive-page-ink) !important;
+}
+body:not([data-lesson-colors]) :is(input, select, textarea) {
+  border-color: var(--archive-forest) !important;
+  background-color: var(--archive-surface) !important;
+  color: var(--archive-surface-ink) !important;
+  color-scheme: light;
+}
+body:not([data-lesson-colors]) :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid var(--archive-purple) !important;
+  outline-offset: 3px;
+}
+body:not([data-lesson-colors]) :is(.eyebrow, .kicker, .label, .number, .num, .assignment-index, .week, .tag) {
+  border-color: var(--archive-purple);
+  color: var(--archive-surface-ink);
+}
+body.archive-home .hero { background: var(--archive-page-bg); color: var(--archive-page-ink); }
+body.archive-home .hero h1 span, body.archive-home .hero-bottom a span { color: var(--archive-purple); }
+body.archive-home .hero-kicker, body.archive-home .hero-index, body.archive-home .hero-bottom p { color: var(--archive-page-ink); }
+body.archive-home .hero-bottom a { border-color: var(--archive-purple); background: var(--archive-forest); color: var(--archive-sand); }
+body.archive-home .archive-main { max-width: 1180px; padding-top: 3rem; }
+body.archive-home .main-heading h2, body.archive-home .student-note { color: var(--archive-page-ink); }
+body.archive-home .eyebrow { color: var(--archive-purple); }
+body.archive-home .rows { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+body.archive-home .row { min-height: 180px; grid-template-columns: auto minmax(0,1fr) auto; align-content: start; align-items: start; gap: 1rem; padding: 1.25rem; border: 1px solid rgba(31,61,43,.24); border-radius: 18px; background: var(--archive-surface); color: var(--archive-surface-ink); box-shadow: 0 8px 0 rgba(0,0,0,.12); }
+body.archive-home .row-copy h3, body.archive-home .row-copy p { color: var(--archive-surface-ink) !important; }
+body.archive-home .num { min-width: 2.9rem; height: 2.9rem; border-radius: 12px; background: var(--archive-forest); color: var(--archive-sand); font-size: 1.3rem; }
+body.archive-home .go { color: var(--archive-surface-ink); }
+body.archive-home .task-scene { grid-column: 1/-1; width: 100%; aspect-ratio: 16/7; border: 1px solid rgba(31,61,43,.22); border-radius: 12px; background: var(--archive-forest); }
+body.archive-home .site-footer { background: var(--archive-page-bg); color: var(--archive-page-ink); border-color: var(--archive-purple); }
+@media(max-width:700px) { body.archive-home .rows { grid-template-columns: 1fr; } body.archive-home .row { min-height: 0; } body.archive-home .task-scene { aspect-ratio: 16/7; } }
+@media(max-width:560px) { body.archive-home .row.weekly-row { grid-template-columns: auto minmax(0,1fr) auto; } body.archive-home .weekly-row .task-scene { grid-column: 1/-1; width: 100%; } body.archive-home .weekly-row .go { grid-column: auto; margin: 0; } }
+@media (max-width: 560px) {
+  body:not([data-lesson-colors])::before,
+  body:not([data-lesson-colors])::after { width: 5rem; opacity: .055; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-lesson-colors]) *, body:not([data-lesson-colors]) *::before,
+  body:not([data-lesson-colors]) *::after { scroll-behavior: auto !important; }
+}
+
+/* Week 13 form page: retain the lesson layout while using the archive palette. */
+body.week13-page:not([data-lesson-colors]) {
+  --w13-bg: var(--archive-page-bg); --w13-panel: var(--archive-surface);
+  --w13-panel-soft: var(--archive-surface); --w13-ink: var(--archive-surface-ink);
+  --w13-muted: var(--archive-page-ink); --w13-line: var(--archive-purple);
+  --w13-blue: var(--archive-forest); --w13-gold: var(--archive-forest);
+  --w13-cyan: var(--archive-purple); --w13-error: var(--archive-forest);
+  color-scheme: light;
+}
+body:not([data-lesson-colors]) .w13-hero {
+  background: radial-gradient(circle at 85% 15%, #8b5cf633 0, transparent 32rem), var(--archive-page-bg) !important;
+  border-color: var(--archive-purple) !important;
+  color: var(--archive-page-ink) !important;
+}
+body:not([data-lesson-colors]) .w13-hero :is(h1, p) { color: var(--archive-page-ink) !important; }
+body:not([data-lesson-colors]) .w13-hero h1 span,
+body:not([data-lesson-colors]) .w13-eyebrow,
+body:not([data-lesson-colors]) .w13-footer-title span { color: var(--archive-page-ink) !important; }
+body:not([data-lesson-colors]) .w13-card,
+body:not([data-lesson-colors]) .w13-checklist,
+body:not([data-lesson-colors]) .w13-preview,
+body:not([data-lesson-colors]) .w13-summary { background: var(--archive-surface) !important; color: var(--archive-surface-ink) !important; border-color: var(--archive-purple) !important; }
+body:not([data-lesson-colors]) .w13-card :is(h2, h3, p, label, legend, li, dt, dd, strong, small, span),
+body:not([data-lesson-colors]) .w13-checklist :is(h2, h3, p, li),
+body:not([data-lesson-colors]) .w13-preview :is(h2, h3, p),
+body:not([data-lesson-colors]) .w13-summary :is(h3, dt, dd) { color: var(--archive-surface-ink) !important; }
+body:not([data-lesson-colors]) .w13-field :is(input, select, textarea),
+body:not([data-lesson-colors]) .w13-choice,
+body:not([data-lesson-colors]) .w13-summary { background: var(--archive-surface) !important; color: var(--archive-surface-ink) !important; border-color: var(--archive-forest) !important; }
+body:not([data-lesson-colors]) .w13-tag { background: var(--archive-forest) !important; color: var(--archive-sand) !important; border-color: var(--archive-purple) !important; }
+body:not([data-lesson-colors]) .w13-tag button { background: var(--archive-sand) !important; color: var(--archive-forest) !important; }
+body:not([data-lesson-colors]) .w13-actions .w13-primary,
+body:not([data-lesson-colors]) .w13-skill-picker button { background: var(--archive-forest) !important; color: var(--archive-sand) !important; border: 2px solid var(--archive-purple) !important; }
+body:not([data-lesson-colors]) .w13-primary:hover:not(:disabled) { background: var(--archive-forest) !important; }
+body:not([data-lesson-colors]) .w13-actions .w13-secondary { background: var(--archive-surface) !important; color: var(--archive-surface-ink) !important; border: 2px solid var(--archive-purple) !important; }
+body:not([data-lesson-colors]) .w13-footer { background: var(--archive-page-bg) !important; border-color: var(--archive-purple) !important; }
+body:not([data-lesson-colors]) .w13-footer :is(p, a, span, strong) { color: var(--archive-page-ink) !important; }
+body:not([data-lesson-colors]) .w13-footer-mark { background: var(--archive-forest) !important; border-color: var(--archive-purple) !important; }
+
+/* Capstone uses its own design system; remap its tokens to the same three colors. */
+body.capstone-page:not([data-lesson-colors]) {
+  --paper: var(--archive-page-bg); --white: var(--archive-surface);
+  --ink: var(--archive-page-ink); --muted: var(--archive-page-ink);
+  --line: var(--archive-purple); --green: var(--archive-forest);
+  --lime: var(--archive-purple); --orange: var(--archive-purple);
+  --blue: var(--archive-sand);
+}
+body.capstone-page:not([data-lesson-colors]) :is(.about-card, .notes-card, .lesson-card, .project-card, .empty-state) { background: var(--archive-surface) !important; color: var(--archive-surface-ink) !important; }
+body.capstone-page:not([data-lesson-colors]) :is(.about-card, .notes-card, .lesson-card, .project-card, .empty-state) :is(h2, h3, p, span, strong, small, label, time, a) { color: var(--archive-surface-ink) !important; }
+body.capstone-page:not([data-lesson-colors]) .weather-card { background: var(--archive-surface) !important; }
+body.capstone-page:not([data-lesson-colors]) .project-mark { background: var(--archive-forest) !important; color: var(--archive-sand) !important; }
+body.capstone-page:not([data-lesson-colors]) .project-card:nth-child(3n+2) .project-mark,
+body.capstone-page:not([data-lesson-colors]) .project-card:nth-child(3n) .project-mark { background: var(--archive-purple) !important; color: var(--archive-forest) !important; }
+body.capstone-page:not([data-lesson-colors]) .final-strip { background: var(--archive-surface) !important; color: var(--archive-surface-ink) !important; }
+body.capstone-page:not([data-lesson-colors]) .final-strip :is(h2, p) { color: var(--archive-surface-ink) !important; }

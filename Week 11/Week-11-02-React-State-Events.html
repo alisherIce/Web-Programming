@@ -56,6 +56,7 @@
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="stylesheet" href="../assets/archive-theme.css?v=20261129-full-archive">
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -161,5 +162,6 @@ function update(field, value) {
     function mount(id,component){ReactDOM.createRoot(document.getElementById(id)).render(component);}
     mount("counter-root",<CounterDemo/>);mount("name-root",<NameDemo/>);mount("list-root",<ListDemo/>);mount("details-root",<DetailsDemo/>);mount("filter-root",<FilterDemo/>);mount("form-root",<FormDemo/>);mount("note-root",<NoteDemo/>);
   </script>
+<script src="../theme.js" defer></script>
 </body>
 </html>

@@ -48,6 +48,7 @@ main{width:min(900px,100%);margin:0 auto;padding:30px 20px 55px;min-height:calc(
 @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}.metric{min-height:105px}}
 @media(max-width:420px){main{padding:22px 13px 40px}.day-row{grid-template-columns:1fr 28px 30px minmax(60px,1fr) 30px;gap:5px}.daily{padding-left:12px;padding-right:12px}.temperature{letter-spacing:-5px}}
 </style>
+  <link rel="stylesheet" href="../assets/archive-theme.css?v=20261129-full-archive">
 </head>
 <body>
 <nav class="site-nav"><a class="wordmark" href="../index.html">ALISHER ULMASOV<span> / WEEK 06</span></a><a class="nav-link" href="index.html">← Week 6</a></nav>
@@ -89,4 +90,5 @@ finally{button.disabled=false}
 form.addEventListener('submit',event=>{event.preventDefault();const city=cityInput.value.trim();if(city)loadWeather(city)});
 loadWeather('Seoul');
 </script>
+<script src="../theme.js" defer></script>
 </body></html>
