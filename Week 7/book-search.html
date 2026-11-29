@@ -79,7 +79,6 @@ dialog::backdrop{background:rgba(22,28,24,.62);backdrop-filter:blur(5px)}
 @media(max-width:620px){.masthead{padding:42px 0 28px}.masthead h1{letter-spacing:-2px}.book-shell{padding-left:16px;padding-right:16px}.shelf-top h2{font-size:27px}#results{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.book-info h3{font-size:15px}.detail-layout{grid-template-columns:105px 1fr;gap:16px;padding:17px}.detail-copy h2{font-size:23px}.detail-description{max-height:160px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
-  <link rel="stylesheet" href="../assets/archive-theme.css?v=20261129-full-archive">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation">
@@ -225,6 +224,5 @@ loadMore.addEventListener('click',()=>{startIndex+=pageSize;searchBooks(currentQ
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 updateSavedCount();searchBooks(currentQuery);
 </script>
-<script src="../theme.js" defer></script>
 </body>
 </html>
