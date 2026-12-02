@@ -61,6 +61,6 @@ Add one accessible archive row for “FindIt AI — Project Presentation” link
 
 Open the local page and review its content, desktop and narrow layouts, theme contrast, iframe title and fallback link, and the demo/source/archive destinations. Fix any broken relative paths before publishing.
 
-- [ ] **Step 6: Publish and confirm the page**
+- [x] **Step 6: Publish and confirm the page**
 
 Commit the page, archive link, and design/plan docs to the Course Archive repository's `main` branch, push the requested changes, then confirm the deployed `/Web-Programming/presentation/` page loads.
