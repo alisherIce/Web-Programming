@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10171c">
+  <meta name="description" content="FindIt AI is a campus lost-and-found project that helps people report, search, and compare possible item matches.">
+  <title>FindIt AI — Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="presentation.css">
+  <script src="../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to presentation</a>
+  <nav class="bar presentation-bar" aria-label="Presentation navigation">
+    <a class="bar-brand" href="../index.html">Web Programming<span> / ALISHER ULMASOV</span></a>
+    <a class="bar-link" href="../index.html#weeks">Course archive <span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <main id="main">
+    <header class="hero presentation-hero" id="top">
+      <div class="hero-inner presentation-hero-inner">
+        <div class="presentation-intro">
+          <p class="hero-kicker">PROJECT PRESENTATION · WEB PROGRAMMING · 2026</p>
+          <h1>FindIt AI<span>.</span></h1>
+          <p class="presentation-deck">A campus lost-and-found where people can report, search, and compare possible matches.</p>
+          <div class="presentation-actions">
+            <a class="action-primary" href="https://alisherice.github.io/FindIt-AI/#discover" target="_blank" rel="noopener noreferrer">Open the live demo <span aria-hidden="true">↗</span></a>
+            <a class="action-text" href="#project">Explore the project <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="presentation-owner">An individual course project by Alisher Ulmasov</p>
+        </div>
+
+        <figure class="demo-window" aria-labelledby="demo-caption">
+          <div class="demo-window-bar">
+            <span class="demo-window-label"><i aria-hidden="true"></i> FINDIT AI · LIVE PREVIEW</span>
+            <a href="https://alisherice.github.io/FindIt-AI/#discover" target="_blank" rel="noopener noreferrer">Open full app ↗</a>
+          </div>
+          <iframe
+            src="https://alisherice.github.io/FindIt-AI/#discover"
+            title="Interactive preview of the FindIt AI campus lost-and-found app"
+            loading="eager"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+          <figcaption id="demo-caption">Live preview · Use the full demo link for the complete experience.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="presentation-section context-section" id="project" aria-labelledby="project-heading">
+      <div class="section-index">01 / THE PROJECT</div>
+      <div class="context-layout">
+        <h2 id="project-heading">When something goes missing, the first challenge is finding the right report.</h2>
+        <div class="context-copy">
+          <p>Lost and found posts can be scattered across notices and messages. FindIt AI brings reports into one searchable community board so people can compare details and take a useful next step.</p>
+          <p>The goal is simple: make possible connections easier to notice while keeping verification in people’s hands.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="presentation-section flow-section" id="how-it-works" aria-labelledby="flow-heading">
+      <div class="section-index">02 / HOW IT WORKS</div>
+      <div class="section-heading-row">
+        <h2 id="flow-heading">From report to reunion.</h2>
+        <p>One clear path through a lost-and-found search.</p>
+      </div>
+      <ol class="flow-list">
+        <li><span class="flow-number">01</span><h3>Report</h3><p>Post a lost or found item with a photo and useful details.</p></li>
+        <li><span class="flow-number">02</span><h3>Search</h3><p>Browse reports and narrow the board with search and filters.</p></li>
+        <li><span class="flow-number">03</span><h3>Compare</h3><p>Review possible matches and see which details contributed.</p></li>
+        <li><span class="flow-number">04</span><h3>Reconnect</h3><p>Verify a detail privately, then arrange a safe handover.</p></li>
+      </ol>
+    </section>
+
+    <section class="presentation-section matching-section" id="matching" aria-labelledby="matching-heading">
+      <div class="section-index">03 / MATCHING LOGIC</div>
+      <div class="matching-layout">
+        <div>
+          <h2 id="matching-heading">A useful lead, with reasons.</h2>
+          <p>The project name is FindIt AI, but the current matching is a deterministic scoring heuristic, not machine learning or image recognition.</p>
+        </div>
+        <div class="matching-detail">
+          <p>It compares active reports of opposite types using item words, category, campus, country, location, coordinates, and time. Each suggestion shows the signals that contributed to its score.</p>
+          <div class="match-note"><span aria-hidden="true">↗</span><strong>A score is a lead to investigate, never proof of ownership.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="presentation-section features-section" id="features" aria-labelledby="features-heading">
+      <div class="section-index">04 / BUILT FOR THE SEARCH</div>
+      <div class="section-heading-row">
+        <h2 id="features-heading">A shared board, with practical tools.</h2>
+        <p>Designed around the details people need to find and verify an item.</p>
+      </div>
+      <ul class="feature-list">
+        <li><span>01</span><div><h3>Search and filters</h3><p>Find reports by words and narrow results by type, category, country, or date.</p></div></li>
+        <li><span>02</span><div><h3>Saved reports</h3><p>Keep reports in the current browser; signed-in cross-browser saves depend on the saved-reports database migration.</p></div></li>
+        <li><span>03</span><div><h3>Private contact requests</h3><p>In shared mode, signed-in users can contact report owners through the app.</p></div></li>
+        <li><span>04</span><div><h3>Local demo mode</h3><p>Try the search and matching flow with sample reports when cloud services are unavailable.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="presentation-section build-section" id="technology" aria-labelledby="technology-heading">
+      <div class="section-index">05 / UNDER THE HOOD</div>
+      <div class="section-heading-row">
+        <h2 id="technology-heading">A small, focused web stack.</h2>
+        <p>The app keeps its interface, matching logic, and shared data services clearly separated.</p>
+      </div>
+      <div class="stack-list">
+        <div><span>FRONT END</span><strong>React · TypeScript · Vite</strong></div>
+        <div><span>ACCOUNTS + DATA</span><strong>Supabase Auth · PostgreSQL · Row-level security</strong></div>
+        <div><span>PHOTOS + HOSTING</span><strong>Supabase Storage · GitHub Pages</strong></div>
+      </div>
+    </section>
+
+    <section class="presentation-section safety-section" id="privacy" aria-labelledby="privacy-heading">
+      <div class="section-index">06 / SAFETY AND LIMITS</div>
+      <div class="safety-layout">
+        <h2 id="privacy-heading">People make the final call.</h2>
+        <div>
+          <p>Match suggestions help people decide what to inspect. They do not confirm that an item belongs to someone. The app encourages users to verify a distinctive detail privately and choose a public handover place.</p>
+          <p>Report photos are publicly retrievable in the current storage setup. Avoid uploading identity documents, private numbers, or other sensitive images.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="presentation-close" aria-label="Project links">
+      <div class="section-index">TAKE A CLOSER LOOK</div>
+      <h2>Try the flow for yourself.</h2>
+      <div class="close-links">
+        <a class="action-primary" href="https://alisherice.github.io/FindIt-AI/#discover" target="_blank" rel="noopener noreferrer">Open FindIt AI <span aria-hidden="true">↗</span></a>
+        <a class="action-secondary" href="https://github.com/alisherIce/FindIt-AI" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+        <a class="action-secondary" href="../index.html#weeks">Back to the Course Archive <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="presentation-footer">
+    <a class="footer-brand" href="../index.html">ALISHER ULMASOV</a>
+    <span>FindIt AI · Web Programming · Gachon University · 2026</span>
+  </footer>
+</body>
+</html>
