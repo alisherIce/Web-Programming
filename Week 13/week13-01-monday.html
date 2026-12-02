@@ -40,9 +40,19 @@
       <div class="w13-section-heading">
         <p class="w13-eyebrow">CODE CHALLENGE · LECTURE PAGE 29</p>
         <h2 id="registration-title">Multi-Step Registration</h2>
-        <p>Keep entered values when moving between steps. The final step reviews the form before logging it.</p>
+        <p>Keep entered values while moving between steps. Validate each step, review the complete form, and confirm the terms before finishing this local demo.</p>
       </div>
       <div id="registration-wizard"></div>
+    </section>
+
+    <section class="w13-challenge" id="course-evaluation" aria-labelledby="evaluation-title">
+      <div class="w13-section-heading"><p class="w13-eyebrow">PRACTICE CHALLENGE · CONTROLLED FORMS</p><h2 id="evaluation-title">Course Evaluation Form</h2><p>A four-step form with ratings, course topics, required answers, and four live character counters. Submissions stay in this page and are not sent to a spreadsheet.</p></div>
+      <div id="course-evaluation-app"></div>
+    </section>
+
+    <section class="w13-challenge" id="form-practice" aria-labelledby="form-practice-title">
+      <div class="w13-section-heading"><p class="w13-eyebrow">PRACTICE EXERCISES</p><h2 id="form-practice-title">Controlled Inputs</h2><p>Try the character limit, field validation, and maximum selection rules.</p></div>
+      <div id="week13-practice-app"></div>
     </section>
 
     <section class="w13-checklist" aria-labelledby="coursework-title">
@@ -51,10 +61,10 @@
       <ul>
         <li>Complete Study Guide exercises 1–3.</li>
         <li>Review Video Lecture page 13 and add your own notes.</li>
-        <li>Personalize and run both form exercises before you submit.</li>
+        <li>Personalize the profile, then try valid and invalid values in the registration, evaluation, contact, and skill exercises.</li>
         <li>Check the Cyber Campus deadline and submit your GitHub Pages link yourself.</li>
       </ul>
-      <p class="w13-note">This page is a local draft. Quiz response and course submission are handled separately in Cyber Campus.</p>
+      <p class="w13-note">These pages are practice demos. Quiz responses and course submissions are handled separately in Cyber Campus.</p>
     </section>
   </main>
 
@@ -71,7 +81,9 @@
       </div>
       <div class="w13-footer-links" aria-label="Page links">
         <a href="#profile-editor">Profile form</a>
-        <a href="#registration">Registration</a>
+      <a href="#registration">Registration</a>
+      <a href="#course-evaluation">Course evaluation</a>
+      <a href="#form-practice">Form exercises</a>
         <a href="../index.html">Course archive</a>
       </div>
       <a href="#top" class="w13-footer-top"><span>Back to top</span><span class="w13-footer-arrow" aria-hidden="true">↑</span></a>
@@ -98,11 +110,11 @@
     function validateProfile(profile) {
       const errors = {};
       if (!profile.name.trim()) errors.name = "Enter your name.";
-      if (!/^\d{10}$/.test(profile.studentId)) errors.studentId = "Use exactly 10 digits.";
+      if (!/^\d{9,10}$/.test(profile.studentId)) errors.studentId = "Use 9 or 10 digits.";
       if (!profile.major) errors.major = "Choose a major.";
       if (!profile.year) errors.year = "Choose your year.";
       if (!profile.bio.trim()) errors.bio = "Write a short bio.";
-      else if (profile.bio.length >= 200) errors.bio = "Keep the bio under 200 characters.";
+      else if (profile.bio.length > 200) errors.bio = "Keep the bio at 200 characters or fewer.";
       if (!profile.photo) errors.photo = "Choose a photo to show in your preview.";
       return errors;
     }
@@ -187,8 +199,8 @@
 
               <div className="w13-field">
                 <label htmlFor="profile-id">Student ID</label>
-                <input id="profile-id" name="studentId" value={profile.studentId} onChange={handleChange} inputMode="numeric" pattern="[0-9]{10}" aria-invalid={Boolean(errors.studentId)} aria-describedby={errors.studentId ? "profile-id-error profile-id-help" : "profile-id-help"} required />
-                <p className="w13-meta" id="profile-id-help">The class brief requires exactly 10 digits; confirm your official ID.</p>
+                <input id="profile-id" name="studentId" value={profile.studentId} onChange={handleChange} inputMode="numeric" pattern="[0-9]{9,10}" aria-invalid={Boolean(errors.studentId)} aria-describedby={errors.studentId ? "profile-id-error profile-id-help" : "profile-id-help"} required />
+                <p className="w13-meta" id="profile-id-help">Enter your 9-digit course ID, or 10 digits if that matches your official ID.</p>
                 {errors.studentId && <p className="w13-error" id="profile-id-error" role="alert">{errors.studentId}</p>}
               </div>
 
@@ -219,10 +231,10 @@
 
               <div className="w13-field w13-full">
                 <label htmlFor="profile-bio">Bio</label>
-                <textarea id="profile-bio" name="bio" value={profile.bio} onChange={handleChange} maxLength="199" rows="4" aria-invalid={Boolean(errors.bio)} aria-describedby={errors.bio ? "bio-count profile-bio-help profile-bio-error" : "bio-count profile-bio-help"} required></textarea>
+                <textarea id="profile-bio" name="bio" value={profile.bio} onChange={handleChange} maxLength="200" rows="4" aria-invalid={Boolean(errors.bio)} aria-describedby={errors.bio ? "bio-count profile-bio-help profile-bio-error" : "bio-count profile-bio-help"} required></textarea>
                 <div className="w13-meta">
-                  <span id="profile-bio-help">Keep it under 200 characters.</span>
-                  <span id="bio-count" aria-live="polite">{profile.bio.length} / 199</span>
+                  <span id="profile-bio-help">Use 200 characters or fewer.</span>
+                  <span id="bio-count" aria-live="polite">{profile.bio.length} / 200</span>
                 </div>
                 {errors.bio && <p className="w13-error" id="profile-bio-error" role="alert">{errors.bio}</p>}
               </div>
@@ -283,12 +295,14 @@
 
     const registrationStart = {
       name: "Alisher Ulmasov",
+      studentId: "2025370098",
       email: "2025370098@gachon.ac.kr",
       username: "",
       password: "",
       confirmPassword: "",
       role: "",
-      newsletter: false
+      newsletter: false,
+      acceptedTerms: false
     };
 
     function validateRegistrationStep(step, form) {
@@ -296,6 +310,7 @@
       if (step === 1) {
         if (form.name.trim().length < 2) errors.name = "Enter at least 2 characters.";
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errors.email = "Enter a valid email address.";
+        if (!/^\d{9,10}$/.test(form.studentId)) errors.studentId = "Enter a 9- or 10-digit student ID.";
       }
       if (step === 2) {
         if (form.username.trim().length < 3) errors.username = "Use at least 3 characters.";
@@ -304,7 +319,14 @@
         if (form.confirmPassword !== form.password) errors.confirmPassword = "Passwords must match.";
       }
       if (step === 3 && !form.role) errors.role = "Choose a role.";
+      if (step === 4 && !form.acceptedTerms) errors.acceptedTerms = "Confirm the course terms before submitting.";
       return errors;
+    }
+
+    function passwordStrength(value) {
+      if (!value) return { score: 0, label: "Not entered" };
+      const score = [value.length >= 8, /[a-z]/.test(value) && /[A-Z]/.test(value), /\d/.test(value), /[^A-Za-z0-9]/.test(value)].filter(Boolean).length;
+      return { score, label: score <= 1 ? "Low" : score <= 2 ? "Fair" : score === 3 ? "Good" : "Strong" };
     }
 
     function RegistrationWizard() {
@@ -316,37 +338,34 @@
 
       function handleChange(event) {
         const { name, value, type, checked } = event.target;
-        setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+        setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
       }
 
       function goNext() {
         if (!isValid) return;
-        if (step < 3) setStep(step + 1);
+        if (step < 4) setStep(step + 1);
         else {
-          const fullFormObject = {
-            ...form,
-            password: form.password ? "••••••••" : "",
-            confirmPassword: form.confirmPassword ? "••••••••" : ""
-          };
-          console.log("Registration form:", fullFormObject);
           setComplete(true);
         }
       }
 
+      const strength = passwordStrength(form.password);
+      const stepLabels = ["Personal info", "Account setup", "Preferences", "Review & confirm"];
+
       return (
         <div className="w13-card w13-wizard">
           <div className="w13-progress-head">
-            <strong>Step {step} of 3</strong>
-            <span>{step === 1 ? "Personal info" : step === 2 ? "Account setup" : "Preferences & review"}</span>
+            <strong>Step {step} of 4</strong>
+            <span>{stepLabels[step - 1]}</span>
           </div>
-          <div className="w13-progress" role="progressbar" aria-label="Registration progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow={step}>
-            {[1, 2, 3].map((number) => <span className={number <= step ? "is-active" : ""} key={number}></span>)}
+          <div className="w13-progress" role="progressbar" aria-label="Registration progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow={step}>
+            {[1, 2, 3, 4].map((number) => <span className={number <= step ? "is-active" : ""} key={number}></span>)}
           </div>
 
           {complete ? (
             <div className="w13-success" role="status">
               <h3>Registration preview complete</h3>
-              <p>The form object was written to the browser console for this class exercise.</p>
+              <p>Your registration preview is complete. This demo keeps the form in the page and does not send it anywhere.</p>
               <button className="w13-secondary" type="button" onClick={() => { setForm(registrationStart); setStep(1); setComplete(false); }}>Start again</button>
             </div>
           ) : (
@@ -363,6 +382,12 @@
                     <input id="reg-email" name="email" type="email" value={form.email} onChange={handleChange} autoComplete="email" required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "reg-email-error" : undefined} />
                     {errors.email && <p className="w13-error" id="reg-email-error" role="alert">{errors.email}</p>}
                   </div>
+                  <div className="w13-field w13-full">
+                    <label htmlFor="reg-student-id">Student ID</label>
+                    <input id="reg-student-id" name="studentId" value={form.studentId} onChange={handleChange} inputMode="numeric" pattern="[0-9]{9,10}" required aria-invalid={Boolean(errors.studentId)} aria-describedby={errors.studentId ? "reg-id-error" : "reg-id-help"} />
+                    <p className="w13-meta" id="reg-id-help">Use 9 or 10 digits, matching your course ID.</p>
+                    {errors.studentId && <p className="w13-error" id="reg-id-error" role="alert">{errors.studentId}</p>}
+                  </div>
                 </div>
               )}
 
@@ -377,6 +402,7 @@
                     <label htmlFor="reg-password">Password</label>
                     <input id="reg-password" name="password" type="password" value={form.password} onChange={handleChange} autoComplete="new-password" required aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "reg-password-error" : "password-help"} />
                     <p className="w13-meta" id="password-help">At least 8 characters.</p>
+                    <div className="w13-strength" aria-live="polite"><span className={`w13-strength-bar strength-${strength.score}`}><span style={{ width: `${strength.score * 25}%` }}></span></span><span>Password strength: {strength.label}</span></div>
                     {errors.password && <p className="w13-error" id="reg-password-error" role="alert">{errors.password}</p>}
                   </div>
                   <div className="w13-field w13-full">
@@ -405,24 +431,34 @@
                     <input type="checkbox" name="newsletter" checked={form.newsletter} onChange={handleChange} />
                     <span>Subscribe to the newsletter</span>
                   </label>
+                </div>
+              )}
+
+              {step === 4 && (
+                <div className="w13-form-grid">
                   <section className="w13-summary w13-full" aria-labelledby="review-title">
                     <h3 id="review-title">Review your information</h3>
                     <dl>
                       <div><dt>Name</dt><dd>{form.name}</dd></div>
+                      <div><dt>Student ID</dt><dd>{form.studentId}</dd></div>
                       <div><dt>Email</dt><dd>{form.email}</dd></div>
                       <div><dt>Username</dt><dd>{form.username}</dd></div>
                       <div><dt>Password</dt><dd aria-label="Password entered">••••••••</dd></div>
-                      <div><dt>Confirm password</dt><dd aria-label="Password confirmation entered">••••••••</dd></div>
                       <div><dt>Role</dt><dd>{form.role || "Choose a role"}</dd></div>
                       <div><dt>Newsletter</dt><dd>{form.newsletter ? "Subscribed" : "Not subscribed"}</dd></div>
                     </dl>
                   </section>
+                  <label className="w13-choice w13-check-choice w13-full">
+                    <input type="checkbox" name="acceptedTerms" checked={form.acceptedTerms} onChange={handleChange} required aria-invalid={Boolean(errors.acceptedTerms)} />
+                    <span>I have reviewed this demo registration and agree to its course exercise terms.</span>
+                  </label>
+                  {errors.acceptedTerms && <p className="w13-error w13-full" role="alert">{errors.acceptedTerms}</p>}
                 </div>
               )}
 
               <div className="w13-actions w13-wizard-actions">
                 {step > 1 && <button className="w13-secondary" type="button" onClick={() => setStep(step - 1)}>Previous</button>}
-                <button className="w13-primary" type="button" onClick={goNext} disabled={!isValid}>{step === 3 ? "Submit registration" : "Next"}</button>
+                <button className="w13-primary" type="button" onClick={goNext} disabled={!isValid}>{step === 4 ? "Submit registration" : "Next"}</button>
               </div>
               {!isValid && <p className="w13-note">Complete the required fields before continuing.</p>}
             </div>
@@ -434,5 +470,6 @@
     ReactDOM.createRoot(document.getElementById("profile-editor")).render(<StudentProfileEditor />);
     ReactDOM.createRoot(document.getElementById("registration-wizard")).render(<RegistrationWizard />);
   </script>
+  <script type="text/babel" src="week13-practice.js"></script>
 </body>
 </html>

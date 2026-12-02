@@ -14,13 +14,15 @@
 <body>
   <nav class="topbar"><a class="brand" href="../index.html">ALISHER ULMASOV · WEB PROGRAMMING</a><a class="back" href="index.html">← Week 12</a></nav>
   <main class="shell">
-    <header class="hero"><div class="eyebrow">WEEK 12 · FRIDAY · ASSIGNMENT 02</div><h1>Weather<br><em>Dashboard.</em></h1><p class="lead">Search for a city and see live weather conditions from Open-Meteo. The React effect handles loading, successful data, errors, and cleanup when a newer search replaces an older one.</p><div class="pills"><span class="pill">React 18</span><span class="pill">useEffect</span><span class="pill">Fetch API</span><span class="pill">AbortController</span></div></header>
+    <header class="hero"><div class="eyebrow">WEEK 12 · FRIDAY · ASSIGNMENT 02</div><h1>Effects &amp;<br><em>Live Data.</em></h1><p class="lead">Search live weather by city or coordinates, try a GitHub profile lookup, and see how effects synchronize browser state, fetch data, and clean up timers.</p><div class="pills"><span class="pill">React 18</span><span class="pill">useEffect</span><span class="pill">Fetch API</span><span class="pill">AbortController</span></div></header>
     <div id="weather-app" aria-live="polite"></div>
+    <section class="task-section" aria-labelledby="github-lookup-title"><div class="eyebrow">CODE CHALLENGE · DEBOUNCE &amp; ABORT</div><h2 id="github-lookup-title">GitHub user lookup</h2><p>Search now or type a username and pause. A new lookup cancels the previous request.</p><div id="github-lookup-app"></div></section>
+    <section class="task-section" aria-labelledby="effect-practice-title"><div class="eyebrow">PRACTICE · EFFECTS</div><h2 id="effect-practice-title">Three effect patterns</h2><p>Try title synchronization, a one-time API request, and a stopwatch with interval cleanup.</p><div id="effect-practice-app"></div></section>
     <section class="explain" aria-label="How this assignment works">
-      <article><h2>Search drives the effect</h2><p>The submitted city is state. Whenever it changes, <code>useEffect</code> geocodes the city and requests current conditions for its coordinates.</p></article>
+      <article><h2>Choose where to search</h2><p>Use a city name, enter latitude and longitude, or choose the location button. The geolocation prompt appears only after you activate it.</p></article>
       <article><h2>Keep the screen honest</h2><p>The dashboard moves through idle, loading, ready, and error states. It clears an old result before showing new data, so stale weather is not mistaken for the latest search.</p></article>
       <article><h2>Clean up old requests</h2><p>The effect creates an <code>AbortController</code>. Its cleanup cancels both fetch requests when you submit another city or leave the component.</p></article>
-      <article><h2>Try these searches</h2><ul><li>Seongnam or Seoul</li><li>Tashkent</li><li>A misspelled city name</li><li>Submit two cities quickly to see cancellation</li></ul></article>
+      <article><h2>Try these searches</h2><ul><li>Seongnam or Seoul</li><li>37.44 latitude, 127.14 longitude</li><li>A misspelled city name</li><li>Change a GitHub username while loading</li></ul></article>
     </section>
   </main>
   <footer class="site-footer">Week 12.02 · React Effects · Alisher Ulmasov · Gachon University</footer>
