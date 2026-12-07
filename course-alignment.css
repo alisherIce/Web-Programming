@@ -32,3 +32,5 @@
 .alignment-final ul{padding-left:20px;margin:20px 0 26px}
 .alignment-final li{margin:8px 0}
 @media(max-width:720px){.alignment-page{width:min(100% - 28px,1160px);padding-top:32px}.alignment-grid,.alignment-rubric{grid-template-columns:1fr}.alignment-card{padding:19px}.alignment-hero{border-radius:20px}}
+
+.week-alignment{margin:34px auto 12px;padding:22px 24px;border:1px solid rgba(120,145,190,.28);border-radius:18px;background:linear-gradient(135deg,rgba(75,105,170,.12),rgba(20,30,48,.9));color:#e8edf6}.week-alignment .wa-kicker{font:700 .68rem ui-monospace,monospace;letter-spacing:.13em;color:#91aefb}.week-alignment h2{font-size:1.25rem;margin:10px 0 8px}.week-alignment p{color:#b6c2d4;line-height:1.65;margin:0 0 12px}.week-alignment ul{display:flex;flex-wrap:wrap;gap:8px 22px;padding-left:18px;margin:10px 0 16px}.week-alignment li{color:#c5d0e0;font-size:.9rem;line-height:1.5}.week-alignment a{color:#a8bcff;font-weight:700;text-decoration:none}.week-alignment a:hover{text-decoration:underline}
