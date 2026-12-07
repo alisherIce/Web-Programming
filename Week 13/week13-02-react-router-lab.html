@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10171c">
+<meta name="description" content="Week 13 React Router practice: Link, useParams, Navigate replace, nested routes and Outlet with working React examples.">
+<title>Week 13-02 · React Router Lab | Alisher Ulmasov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1216;--panel:#141e24;--line:#2b3c44;--text:#edf4f5;--muted:#9aadb4;--cyan:#7ce2dc;--lime:#c8f27c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#173238,transparent 38rem),var(--bg);color:var(--text);font:15px Manrope,system-ui,sans-serif;line-height:1.6}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}a{color:var(--cyan)}.brand{font-weight:900;letter-spacing:.1em;text-decoration:none;color:var(--text)}.brand span{color:var(--lime)}.toplinks{display:flex;gap:18px}.toplinks a{text-decoration:none;font-size:.84rem}.hero{padding:55px 0 32px}.eyebrow{font:700 .72rem "DM Mono",monospace;letter-spacing:.14em;color:var(--cyan)}h1{font-size:clamp(2.7rem,7vw,5rem);letter-spacing:-.07em;line-height:1.02;margin:14px 0}h1 em{color:var(--lime);font-style:normal}.lead{color:var(--muted);max-width:750px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid var(--line);padding:6px 10px;border-radius:99px;color:#c7d5d8;font-size:.75rem}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;padding-bottom:70px}.side,.card{background:linear-gradient(145deg,#18242a,#121a1f);border:1px solid var(--line);border-radius:18px;padding:20px}.side{height:max-content;position:sticky;top:20px}.side small{display:block;color:var(--muted);font:700 .68rem "DM Mono";letter-spacing:.13em;margin:0 0 12px}.side a{display:block;padding:10px 12px;border-radius:9px;text-decoration:none;color:#c9d6d8;font-size:.87rem}.side a:hover,.side a.active{background:#263a3d;color:var(--lime)}.content{min-width:0}.card{margin-bottom:16px}.card h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.035em}.card p{color:var(--muted);margin:6px 0 14px}.task-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.num{font:700 .72rem "DM Mono";color:var(--lime);border:1px solid #52633a;border-radius:8px;padding:6px 8px}.demo{border:1px solid #33474c;background:#0d1519;border-radius:14px;padding:16px;margin:14px 0}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.btn,button{border:1px solid #40565c;border-radius:9px;background:#22343b;color:var(--text);padding:9px 13px;font:700 .82rem Manrope;cursor:pointer}.btn.primary,button.primary{background:var(--lime);color:#172017;border-color:var(--lime)}button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.input{background:#0b1216;color:var(--text);border:1px solid #40565c;border-radius:9px;padding:10px 12px;min-width:0}.code{background:#0b1216;border:1px solid #273b41;border-radius:10px;padding:12px;overflow:auto;color:#b9d4d3;font: .8rem/1.65 "DM Mono",monospace;white-space:pre-wrap}.output{padding:12px;border:1px dashed #476268;border-radius:10px;color:#cbdcda;margin-top:10px}.muted{color:var(--muted)}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.course{padding:13px;border:1px solid var(--line);border-radius:12px;background:#121c21}.course h3{margin:0 0 5px;font-size:1rem}.course p{margin:0 0 8px;font-size:.82rem}.course a{font-weight:800;text-decoration:none}.route-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.route-nav a{padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:.82rem}.route-nav a.active{background:#263a3d;color:var(--lime)}.footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:4px}.side small{width:100%}.catalog{grid-template-columns:1fr}}@media(max-width:560px){.shell{width:calc(100% - 26px)}.hero{padding-top:38px}.toplinks{gap:9px;font-size:.72rem}}
+</style>
+</head>
+<body>
+<header class="shell top"><a class="brand" href="../index.html">WEB PROGRAMMING <span>/ AU</span></a><nav class="toplinks"><a href="week13-02-react-form-studio.html">Form Studio</a><a href="index.html">Week 13</a><a href="../index.html">Course archive</a></nav></header>
+<header class="shell hero"><div class="eyebrow">WEEK 13 · REACT ROUTER PRACTICE</div><h1>React Router<br><em>Lab.</em></h1><p class="lead">Four working exercises that demonstrate client-side navigation, dynamic URL parameters, redirects that replace history, and nested routes rendered through Outlet. Navigation uses a hash router so it works on GitHub Pages without server configuration.</p><div class="pills"><span class="pill">React Router v6</span><span class="pill">Link & NavLink</span><span class="pill">useParams</span><span class="pill">Navigate replace</span><span class="pill">Outlet</span></div></header>
+<main class="shell layout">
+<aside class="side"><small>WEEK 13 / PRACTICE MENU</small><a href="#e1">E1 · Link vs anchor</a><a href="#e2">E2 · URL parameters</a><a href="#e3">E3 · Redirect replace</a><a href="#e4">E4 · Nested routes</a><a href="#check">Knowledge check</a></aside>
+<div class="content">
+<section class="card" id="e1"><div class="task-head"><span class="num">E1</span><h2>Link or anchor?</h2></div><p><strong>Goal:</strong> compare React Router's <code>Link</code> with a normal HTML anchor. Link changes the client-side route without reloading the whole document; an anchor navigates like a normal page request.</p><div id="link-demo" class="demo"></div><pre class="code">import { Link } from "react-router-dom";
+
+// Client-side navigation (no full document reload)
+&lt;Link to="/catalog"&gt;Open course catalog&lt;/Link&gt;
+
+// Standard browser navigation (full page request)
+&lt;a href="/some-page.html"&gt;Open another HTML page&lt;/a&gt;</pre></section>
+<section class="card" id="e2"><div class="task-head"><span class="num">E2</span><h2>Two URL parameters with useParams</h2></div><p><strong>Goal:</strong> read both a course ID and lesson ID from the route, then display the values in the component.</p><div id="params-demo" class="demo"></div><pre class="code">import { useParams } from "react-router-dom";
+
+function LessonPage() {
+  const { courseId, lessonId } = useParams();
+  return &lt;h2&gt;{courseId} / lesson {lessonId}&lt;/h2&gt;;
+}
+
+// Route: /courses/:courseId/lessons/:lessonId</pre></section>
+<section class="card" id="e3"><div class="task-head"><span class="num">E3</span><h2>Redirect with Navigate replace</h2></div><p><strong>Goal:</strong> redirect an old route to a new one and replace the old history entry so Back does not return to the obsolete route.</p><div id="redirect-demo" class="demo"></div><pre class="code">import { Navigate } from "react-router-dom";
+
+&lt;Route
+  path="/old-catalog"
+  element={&lt;Navigate to="/catalog" replace /&gt;}
+/&gt;</pre></section>
+<section class="card" id="e4"><div class="task-head"><span class="num">E4</span><h2>Nested routes and Outlet</h2></div><p><strong>Goal:</strong> keep a shared dashboard layout and render the selected child page inside <code>Outlet</code>.</p><div id="outlet-demo" class="demo"></div><pre class="code">import { Outlet, NavLink } from "react-router-dom";
+
+function DashboardLayout() {
+  return (
+    &lt;&gt;
+      &lt;nav&gt;
+        &lt;NavLink to="." end&gt;Overview&lt;/NavLink&gt;
+        &lt;NavLink to="resources"&gt;Resources&lt;/NavLink&gt;
+      &lt;/nav&gt;
+      &lt;Outlet /&gt; {/* Child route renders here */}
+    &lt;/&gt;
+  );
+}</pre></section>
+<section class="card" id="check"><div class="eyebrow">QUICK SELF-CHECK</div><h2>Can you explain the difference?</h2><div class="demo"><p><strong>1.</strong> Which component reads dynamic route values?</p><div class="row"><button onclick="document.getElementById('a1').textContent='Correct: useParams() reads dynamic segments such as :courseId and :lessonId.'">Show answer</button><span id="a1" class="muted"></span></div><hr style="border:0;border-top:1px solid #2b3c44;margin:15px 0"><p><strong>2.</strong> What does <code>replace</code> change?</p><div class="row"><button onclick="document.getElementById('a2').textContent='It replaces the current history entry instead of adding another entry.'">Show answer</button><span id="a2" class="muted"></span></div><hr style="border:0;border-top:1px solid #2b3c44;margin:15px 0"><p><strong>3.</strong> Where do nested child routes appear?</p><div class="row"><button onclick="document.getElementById('a3').textContent='Inside the parent layout’s Outlet component.'">Show answer</button><span id="a3" class="muted"></span></div></div></section>
+</div></main>
+<footer class="shell footer"><span>ALISHER ULMASOV · GACHON UNIVERSITY · WEEK 13</span><span>React Router v6 practice · <a href="week13-02-react-form-studio.html">Open Form Studio ↗</a></span></footer>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-router-dom@6.30.1/umd/react-router-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const {createRoot}=ReactDOM;
+const {HashRouter,Routes,Route,Link,NavLink,useParams,Navigate,Outlet,useLocation}=ReactRouterDOM;
+function LinkDemo(){const location=useLocation();const [count,setCount]=React.useState(0);return <><p>Current route: <strong>{location.pathname}</strong> · Local state counter: <strong>{count}</strong></p><div className="row"><button className="primary" onClick={()=>setCount(c=>c+1)}>Increase local state</button><Link className="btn" to="/catalog">Navigate with Link</Link><a className="btn" href="#/catalog">Navigate with anchor</a></div><p className="muted">Increase the counter, then use Link and the anchor to compare client navigation with a normal anchor navigation. Hash URLs keep the demo hosted on GitHub Pages.</p><Outlet/></>}
+const courses=[{id:"html",name:"HTML Foundations",desc:"Semantic structure and accessible content."},{id:"css",name:"CSS Layout",desc:"Box model, Flexbox and Grid."},{id:"react",name:"React Essentials",desc:"Components, props, state and forms."}];
+function Catalog(){return <><h3>Course catalog route</h3><div className="catalog">{courses.map(c=><article className="course" key={c.id}><h3>{c.name}</h3><p>{c.desc}</p><Link to={"/courses/"+c.id+"/lessons/1"}>Open first lesson ↗</Link></article>)}</div></>}
+function Lesson(){const {courseId,lessonId}=useParams();const course=courses.find(c=>c.id===courseId);return <div className="output"><strong>Route parameters received:</strong><p>courseId = <code>{courseId}</code></p><p>lessonId = <code>{lessonId}</code></p><p>{course?course.name:"Unknown course"} · Lesson {lessonId}</p><Link to="/catalog">← Back to catalog</Link></div>}
+function RedirectInfo(){return <div className="output"><strong>Redirect complete.</strong><p>You were redirected from <code>/old-catalog</code> to <code>/catalog</code> using <code>replace</code>.</p><Link to="/catalog">Open catalog again</Link></div>}
+function DashLayout(){return <><div className="route-nav"><NavLink to="/dashboard" end>Overview</NavLink><NavLink to="/dashboard/resources">Resources</NavLink></div><Outlet/></>}
+function DashHome(){return <div className="output"><strong>Dashboard overview</strong><p>This is the index child route rendered inside the parent layout's Outlet.</p></div>}
+function Resources(){return <div className="output"><strong>Learning resources</strong><ul><li>React documentation</li><li>React Router guide</li><li>MDN Web APIs</li></ul><p>This is a second nested route. The shared dashboard navigation stays visible.</p></div>}
+function NotFound(){return <div className="output"><strong>404 · Route not found</strong><p>This path is not part of the practice router.</p><Link to="/">Return to the demo home</Link></div>}
+function DemoShell({title,children}){return <><h3>{title}</h3>{children}</>}
+function App(){return <HashRouter><Routes><Route path="/" element={<DemoShell title="Link navigation demo"><LinkDemo/></DemoShell>}/><Route path="/catalog" element={<DemoShell title="Course catalog"><Catalog/></DemoShell>}/><Route path="/courses/:courseId/lessons/:lessonId" element={<DemoShell title="Dynamic lesson route"><Lesson/></DemoShell>}/><Route path="/old-catalog" element={<Navigate to="/catalog" replace/>}/><Route path="/dashboard" element={<DashLayout/>}><Route index element={<DashHome/>}/><Route path="resources" element={<Resources/>}/></Route><Route path="*" element={<NotFound/>}/></Routes></HashRouter>}
+const targets=[["link-demo",<App/>],["params-demo",<HashRouter><Routes><Route path="*" element={<DemoShell title="Try a two-parameter route"><p className="muted">Choose a course to open /courses/:courseId/lessons/:lessonId.</p><Catalog/><Routes><Route path="/courses/:courseId/lessons/:lessonId" element={<Lesson/>}/></Routes></DemoShell>}/></Routes></HashRouter>],["redirect-demo",<HashRouter><Routes><Route path="/" element={<DemoShell title="Redirect test"><p>Start at the legacy path to see the redirect:</p><Link className="btn primary" to="/old-catalog">Visit /old-catalog</Link><p className="muted">The old path is configured to Navigate with replace.</p></DemoShell>}/><Route path="/old-catalog" element={<Navigate to="/catalog" replace/>}/><Route path="/catalog" element={<RedirectInfo/>}/></Routes></HashRouter>],["outlet-demo",<HashRouter><Routes><Route path="/" element={<DemoShell title="Nested dashboard routes"><DashLayout/></DemoShell>}><Route index element={<DashHome/>}/><Route path="resources" element={<Resources/>}/></Route></Routes></HashRouter>]];
+targets.forEach(([id,app])=>createRoot(document.getElementById(id)).render(app));
+</script>
+</body></html>
