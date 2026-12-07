@@ -1,10 +1,10 @@
 # Week 13 · React Forms
 
-The Monday assignment includes the Student Profile Editor, a four-step Multi-Step Registration exercise, a local-only Course Evaluation demo, and three controlled-form practice exercises as static React 18 pages.
+Week 13 includes the Monday assignment (Student Profile Editor, four-step Registration, Course Evaluation, and controlled-form exercises) plus Week 13-02 React Form Studio: a live profile builder, validated registration wizard, course review, conditional contact form, local draft persistence, and downloadable summary.
 
 ## Open the page
 
-Open `index.html` for the Week 13 assignment link, or open `week13-01-monday.html` directly. React 18 and Babel load from public CDNs; no npm install or build step is needed.
+Open `index.html` to choose either assignment, or open `week13-01-monday.html` and `week13-02-react-form-studio.html` directly. React 18 and Babel load from public CDNs; no npm install or build step is needed.
 
 ## Before submitting
 
@@ -12,6 +12,6 @@ Open `index.html` for the Week 13 assignment link, or open `week13-01-monday.htm
 - Personalize the bio, year, photo, and skills; try both valid and invalid form values.
 - Try all four registration steps, including the password-strength meter and required terms checkbox; read through the code and be ready to explain validation and step navigation.
 - Complete the evaluation demo and form exercises. These examples keep answers in browser memory and do not send them to an external spreadsheet or inbox.
-- Submit the appropriate GitHub Pages link through Cyber Campus.
+- Test both Week 13 pages at the published GitHub Pages URL and submit the appropriate link through Cyber Campus.
 
 The course announcement permits AI tools as coding assistants, but says submitted work must be understood and personalized by the student.
