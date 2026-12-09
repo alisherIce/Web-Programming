@@ -368,6 +368,16 @@
             </div>
         </section>
 
+        <section class="section">
+            <h2>Node.js CLI Version (the server-side part)</h2>
+            <p>The interactive form above demonstrates the calculation in a browser. The separate <code>grades.js</code> file performs the same task with Node.js: it reads <code>students.json</code>, validates the scores, calculates each average with <code>map()</code> and <code>reduce()</code>, then writes <code>grades.json</code>.</p>
+            <pre><code>cd "Week 14-02/student-grade-calculator"
+node grades.js
+# Optional: choose another JSON input file
+node grades.js another-class.json</code></pre>
+            <p class="note">This CLI version uses the class topics directly: CommonJS <code>require()</code>, the <code>fs/promises</code> module, <code>path</code>, <code>process.argv</code>, JSON parsing, array methods, validation, and <code>async/await</code>.</p>
+        </section>
+
         <!-- Student Results Table -->
         <section class="section">
             <h2>Student Results</h2>
