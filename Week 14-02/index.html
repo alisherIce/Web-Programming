@@ -18,6 +18,11 @@
     .week-note { margin:0 0 1.5rem; padding:1rem 1.2rem; border-left:3px solid var(--sun); border-radius:0 10px 10px 0; background:var(--white); color:var(--muted); }
     .week-section-title { margin:2rem 0 .8rem; font-size:.72rem; letter-spacing:.14em; color:var(--muted); }
     .assignment-link { min-height:86px; }
+    .week-class-materials { margin:1.6rem 0 1.8rem; }
+    .week-material-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+    .week-material-links a { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.85rem 1rem; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--white); font-size:.82rem; text-decoration:none; }
+    .week-material-links a:hover { border-color:var(--sun); transform:translateY(-1px); }
+    @media(max-width:650px){.week-material-links{grid-template-columns:1fr}}
     .assignment-link p { margin:.2rem 0 0; color:var(--muted); font-size:.82rem; }
     @media(max-width:560px){.week-overview{grid-template-columns:1fr}.week-stat{padding:.85rem 1rem}}
   </style>
@@ -31,7 +36,7 @@
   <header class="archive-intro">
     <div class="archive-meta"><span>WEB PROGRAMMING · WEEK 14-02</span><span>GACHON UNIVERSITY</span></div>
     <h1>Node.js &<br>File Systems<span>.</span></h1>
-    <p>My Week 14 Part 2 homework — practicing server-side JavaScript, file handling, JSON data, and modules with Node.js.</p>
+    <p>My notes and practice from the Week 14 Friday Node.js session in Web Programming K0126_002. I used the lecture topics to build a small HTTP server, inspect files, and process a JSON grade list.</p>
   </header>
 
   <main class="archive-content">
@@ -46,7 +51,15 @@
       <div class="week-stat"><small>SUBMISSIONS</small><strong>3 activities</strong></div>
     </div>
 
-    <p class="week-note">In this part, I practiced creating a basic HTTP server, working with files and JSON, understanding Node.js modules, and using JavaScript to process student scores.</p>
+    <p class="week-note"><strong>Class context:</strong> Week 14 Friday · Introduction to Node.js · K0126_002 · Gachon University · Dr. Mukhiddin Toshpulatov. The class moved JavaScript beyond the browser: Node runtime, event loop and non-blocking I/O, CommonJS/ES Modules, built-in <code>fs</code>, <code>path</code> and <code>http</code>, npm, <code>package.json</code>, and environment variables.</p>
+    <section class="week-class-materials" aria-labelledby="class-materials-title">
+      <p class="week-section-title" id="class-materials-title">CLASS MATERIALS I FOLLOWED</p>
+      <div class="week-material-links">
+        <a href="https://github.com/muxiddin19/WebPro/blob/main/week13/WebPro_Week14_Fri_StudyGuide.html" target="_blank" rel="noopener noreferrer">Professor's study guide <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/muxiddin19/WebPro/blob/main/week13/WebPro_Week14_Fri_VideoLecture.html" target="_blank" rel="noopener noreferrer">Friday visual lecture <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/muxiddin19/WebPro/blob/main/week13/WebPro_Week14_Fri_SprintQuiz.html" target="_blank" rel="noopener noreferrer">Week 14 sprint quiz <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
     <p class="week-section-title">ASSIGNMENTS & PRACTICE</p>
     <ul class="assignment-list">
@@ -55,6 +68,12 @@
       <li><a class="assignment-link" href="student-grade-calculator/index.html"><span class="assignment-index">03</span><span><span class="assignment-title">Student Grade Calculator</span><p>Read student scores from JSON, calculate averages, assign letter grades, and save the results.</p></span><span class="assignment-arrow" aria-hidden="true">↗</span></a></li>
     </ul>
 
+    <p class="week-section-title">HOW I CONNECTED THE LECTURE TO MY WORK</p>
+    <ul class="rows">
+      <li><div class="row"><span class="num">01</span><span class="row-copy"><h3>Request → response</h3><p>I used Node's built-in <code>http</code> module to create routes and return text or JSON, including a clear 404 response for unknown paths.</p></span></div></li>
+      <li><div class="row"><span class="num">02</span><span class="row-copy"><h3>Files become application data</h3><p>I read JSON files with the File System module and used <code>JSON.parse()</code> to work with the data as JavaScript objects.</p></span></div></li>
+      <li><div class="row"><span class="num">03</span><span class="row-copy"><h3>Non-blocking work</h3><p>I compared callback-based file reads with Promise-based <code>fs/promises</code> and used <code>async/await</code> in the grade-processing script.</p></span></div></li>
+    </ul>
     <p class="week-section-title">WHAT I PRACTICED</p>
     <ul class="rows">
       <li><div class="row"><span class="num">JS</span><span class="row-copy"><h3>Server-side JavaScript</h3><p>Using Node.js built-in modules such as http, fs, and path to handle requests and files.</p></span></div></li>
