@@ -1,26 +1,26 @@
 [
   {
-    "name": "Mahendra Acharya",
+    "name": "Student 01",
     "average": "85.00",
     "grade": "B"
   },
   {
-    "name": "Asiwin Khanal",
+    "name": "Student 02",
     "average": "93.33",
     "grade": "A"
   },
   {
-    "name": "Saiman Silwal",
+    "name": "Student 03",
     "average": "71.67",
     "grade": "C"
   },
   {
-    "name": "Aayush Panday",
+    "name": "Student 04",
     "average": "58.33",
     "grade": "F"
   },
   {
-    "name": "Sushant Neupane",
+    "name": "Alisher Ulmasov",
     "average": "90.67",
     "grade": "A"
   }
