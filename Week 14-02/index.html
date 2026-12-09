@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alisher Ulmasov's Week 14 Part 2 Node.js coursework for Web Programming at Gachon University.">
+  <meta name="theme-color" content="#10171c">
+  <title>Week 14 — Part 2 | Alisher Ulmasov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../portfolio.css">
+  <style>
+    .week-overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:0 0 1.5rem; }
+    .week-stat { padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; background:var(--white); }
+    .week-stat small { display:block; color:var(--muted); font-size:.68rem; font-weight:700; letter-spacing:.12em; }
+    .week-stat strong { display:block; margin-top:.3rem; font-size:1.1rem; }
+    .week-note { margin:0 0 1.5rem; padding:1rem 1.2rem; border-left:3px solid var(--sun); border-radius:0 10px 10px 0; background:var(--white); color:var(--muted); }
+    .week-section-title { margin:2rem 0 .8rem; font-size:.72rem; letter-spacing:.14em; color:var(--muted); }
+    .assignment-link { min-height:86px; }
+    .assignment-link p { margin:.2rem 0 0; color:var(--muted); font-size:.82rem; }
+    @media(max-width:560px){.week-overview{grid-template-columns:1fr}.week-stat{padding:.85rem 1rem}}
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="Main navigation">
+    <a class="bar-brand" href="../index.html">Web Programming<span> / ALISHER ULMASOV</span></a>
+    <a class="bar-link" href="https://www.gachon.ac.kr/" target="_blank" rel="noopener noreferrer">Gachon University <span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <header class="archive-intro">
+    <div class="archive-meta"><span>WEB PROGRAMMING · WEEK 14-02</span><span>GACHON UNIVERSITY</span></div>
+    <h1>Node.js &<br>File Systems<span>.</span></h1>
+    <p>My Week 14 Part 2 homework — practicing server-side JavaScript, file handling, JSON data, and modules with Node.js.</p>
+  </header>
+
+  <main class="archive-content">
+    <div class="archive-content-head">
+      <div><p class="eyebrow">MY COURSEWORK</p><h2>Week 14 — Part 2</h2></div>
+      <p>Alisher Ulmasov · 2025370098</p>
+    </div>
+
+    <div class="week-overview">
+      <div class="week-stat"><small>TOPIC</small><strong>Node.js</strong></div>
+      <div class="week-stat"><small>FOCUS</small><strong>Backend basics</strong></div>
+      <div class="week-stat"><small>SUBMISSIONS</small><strong>3 activities</strong></div>
+    </div>
+
+    <p class="week-note">In this part, I practiced creating a basic HTTP server, working with files and JSON, understanding Node.js modules, and using JavaScript to process student scores.</p>
+
+    <p class="week-section-title">ASSIGNMENTS & PRACTICE</p>
+    <ul class="assignment-list">
+      <li><a class="assignment-link" href="node-server/index.html"><span class="assignment-index">01</span><span><span class="assignment-title">Node.js HTTP Server</span><p>Create a server with routes for a welcome message, current time, project data, and a 404 response.</p></span><span class="assignment-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a class="assignment-link" href="practice-exercises/index.html"><span class="assignment-index">02</span><span><span class="assignment-title">Node.js Practice Exercises</span><p>Compare synchronous and asynchronous file reading, review module exports, list files, and configure .gitignore.</p></span><span class="assignment-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a class="assignment-link" href="student-grade-calculator/index.html"><span class="assignment-index">03</span><span><span class="assignment-title">Student Grade Calculator</span><p>Read student scores from JSON, calculate averages, assign letter grades, and save the results.</p></span><span class="assignment-arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+
+    <p class="week-section-title">WHAT I PRACTICED</p>
+    <ul class="rows">
+      <li><div class="row"><span class="num">JS</span><span class="row-copy"><h3>Server-side JavaScript</h3><p>Using Node.js built-in modules such as http, fs, and path to handle requests and files.</p></span></div></li>
+      <li><div class="row"><span class="num">{ }</span><span class="row-copy"><h3>JSON and file handling</h3><p>Reading JSON text, parsing it into JavaScript objects, and writing generated data back to a file.</p></span></div></li>
+      <li><div class="row"><span class="num">↻</span><span class="row-copy"><h3>Asynchronous operations</h3><p>Understanding why non-blocking file operations are useful when a server handles multiple tasks.</p></span></div></li>
+    </ul>
+
+    <p style="margin-top:2rem"><a class="course-roadmap-link" href="../archive.html">← Back to the full course archive</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="../index.html">ALISHER ULMASOV</a>
+    <span>Web Programming · Gachon University · 2026</span>
+  </footer>
+  <script src="../theme.js" defer></script>
+</body>
+</html>
