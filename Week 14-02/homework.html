@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1216">
+<meta name="description" content="Week 14-02 homework: a React portfolio that loads project data from Alisher's Node.js JSON API, with loading, error, fallback, and filtering states.">
+<title>Homework – React Portfolio + Node API | Alisher Ulmasov</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1216;--panel:#141e24;--panel2:#19262c;--line:#2b3c44;--text:#edf4f5;--muted:#9aadb4;--a:#7ce2dc;--b:#c8f27c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(42,111,112,.2),transparent 34rem),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{width:min(900px,calc(100% - 32px));margin:auto}a{color:var(--a);text-underline-offset:3px}a:hover{color:var(--b)}:focus-visible{outline:3px solid var(--b);outline-offset:3px}.top{padding:20px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.top a{text-decoration:none}.crumb{margin:24px 0;color:var(--muted);font-size:.8rem}.hero{padding:30px 0 24px}.eyebrow{color:var(--a);font:700 .72rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;letter-spacing:-.06em;margin:12px 0}h1 em{color:var(--b);font-style:normal}.lead{max-width:720px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:#c9d8da;font-size:.74rem}.panel{margin:16px 0;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#19262c,#111a1f)}h2{font-size:1.2rem;margin:0 0 12px}p{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.btn,select{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel2);color:var(--text);font:inherit}.btn{cursor:pointer;font-weight:750}.btn.primary{background:var(--b);color:#142018;border-color:var(--b)}.btn:disabled{opacity:.5;cursor:wait}.status{padding:12px 14px;border-radius:12px;background:#18272c;border:1px solid var(--line);color:#d4e3e2;font-size:.86rem}.status.warn{border-color:#776b3d;background:#292719;color:#f4e5aa}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.project{padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(7,14,17,.25);min-width:0}.project h3{margin:0 0 6px;font-size:1.05rem}.project p{font-size:.86rem;margin:7px 0 12px}.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.project-tags span{font-size:.68rem;border:1px solid var(--line);border-radius:7px;padding:4px 7px;color:#c9d8da}.project a{font-size:.8rem;font-weight:750}.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}pre{overflow:auto;padding:15px;border-radius:12px;background:#091014;border:1px solid var(--line);color:#c4e4dd;font:.8rem/1.65 ui-monospace,monospace}ol,ul{color:var(--muted);padding-left:22px}li{margin:7px 0}.note{border-left:3px solid var(--b);padding:12px 15px;background:rgba(200,242,124,.07);border-radius:0 10px 10px 0;color:#d5e4d2;font-size:.88rem}.footer{padding:25px 0 38px;border-top:1px solid var(--line);margin-top:26px;color:var(--muted);font-size:.76rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:17px}.top{font-size:.82rem}}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f2f7f5;--panel:#fff;--panel2:#f4f8f6;--line:#d5e2dd;--text:#17282b;--muted:#5d7072}.panel{background:linear-gradient(145deg,#fff,#f7fbf9)}.project{background:#f8fbfa}.status{background:#f1f8f5;color:#30474a}pre{background:#172629;color:#d6f3e9}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="shell top"><a href="../index.html"><strong>ALISHER ULMASOV</strong> / WEEK 14</a><a href="index.html">← Part 2 overview</a></header>
+<div class="shell">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Week 14-02</a> / <span aria-current="page">Homework</span></nav>
+<header class="hero">
+<div class="eyebrow">WEEK 14 · PART 2 · HOMEWORK 04</div>
+<h1>My portfolio, powered by <em>Node.js.</em></h1>
+<p class="lead">I connected a React portfolio interface to the projects endpoint in my own Node.js server. The page shows a loading state, handles failed requests, and uses a small local data set when the server is offline.</p>
+<div class="chips"><span class="chip">React 18</span><span class="chip">Node.js HTTP</span><span class="chip">GET /projects</span><span class="chip">JSON</span><span class="chip">useEffect</span><span class="chip">AbortController</span></div>
+</header>
+<main>
+<section class="panel" aria-labelledby="result-title">
+<div class="eyebrow">LIVE DEMO</div><h2 id="result-title">Projects from my Node API</h2>
+<p>The demo tries <code>http://localhost:3000/projects</code>. If the Node server is not reachable (for example, when this page is opened on GitHub Pages), the portfolio switches to bundled fallback data.</p>
+<div id="app"></div>
+</section>
+<section class="panel" aria-labelledby="flow-title">
+<div class="eyebrow">HOW I BUILT IT</div><h2 id="flow-title">Request flow</h2>
+<ol><li>The React component mounts and starts a request inside <code>useEffect</code>.</li><li>The browser sends <code>GET /projects</code> to my Node.js server on port <code>3000</code>.</li><li>The server reads <code>projects.json</code> with the File System module and returns JSON.</li><li>The React component parses the response and renders one card per project.</li><li>If the request fails or takes too long, the page uses the fallback array instead of staying blank.</li><li>The effect cleanup aborts an in-flight request when I retry or leave the page.</li></ol>
+<div class="note"><strong>Important:</strong> GitHub Pages is a static host; it cannot run my Node.js process. The API connection is tested locally. The fallback keeps the published portfolio useful when the local server is not running.</div>
+</section>
+<section class="panel" aria-labelledby="run-title">
+<div class="eyebrow">RUN IT LOCALLY</div><h2 id="run-title">How to test the real API</h2>
+<pre><code>cd "Week 14-02/node-server"
+npm install
+npm start
+
+# Open this page from a local web server,
+# then click "Retry API request".</code></pre>
+<p>The Node server already exposes <code>/projects</code>, reads <code>projects.json</code>, and sends an <code>application/json</code> response. Its CORS allow-list includes the GitHub Pages origin and the local Vite development origin.</p>
+</section>
+<section class="panel" aria-labelledby="code-title">
+<div class="eyebrow">KEY REACT PATTERN</div><h2 id="code-title">The important part</h2>
+<pre><code>useEffect(() => {
+  const controller = new AbortController();
+
+  async function loadProjects() {
+    try {
+      const response = await fetch(API_URL, {
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("Request failed");
+      const data = await response.json();
+      setProjects(data);
+      setSource("Node API");
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        setProjects(FALLBACK_PROJECTS);
+        setSource("Fallback data");
+      }
+    }
+  }
+
+  loadProjects();
+  return () => controller.abort();
+}, [attempt]);</code></pre>
+</section>
+<nav class="toolbar" aria-label="Homework navigation"><a class="btn" href="practice-exercises/index.html">← Previous: Practice exercises</a><a class="btn" href="index.html">Back to Part 2 overview</a></nav>
+</main>
+<footer class="footer"><span>© 2026 Alisher Ulmasov · Computer Science · Gachon University</span><span>Made with ☕ by Alisher</span></footer>
+</div>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script>
+(() => {
+  const h = React.createElement;
+  const API_URL = "http://localhost:3000/projects";
+  const FALLBACK = [
+    {id:1,title:"FindIt AI",description:"A lost-and-found web application for reporting items and finding possible matches.",technologies:["React","TypeScript","FastAPI","Supabase"],category:"Full Stack",github:"https://github.com/alisherIce/FindIt-AI"},
+    {id:2,title:"TaskFlow",description:"A cloud-native task manager developed with Docker and Kubernetes for Cloud Design coursework.",technologies:["FastAPI","Docker","Kubernetes","JavaScript"],category:"Cloud",github:"https://github.com/alisherIce/Cloud-Design"},
+    {id:3,title:"Web Programming Portfolio",description:"My course archive containing weekly assignments, experiments, and practice projects.",technologies:["HTML","CSS","JavaScript"],category:"Frontend",github:"https://github.com/alisherIce/Web-Programming"}
+  ];
+
+  function App() {
+    const [projects,setProjects] = React.useState([]);
+    const [loading,setLoading] = React.useState(true);
+    const [source,setSource] = React.useState("");
+    const [message,setMessage] = React.useState("");
+    const [filter,setFilter] = React.useState("All");
+    const [attempt,setAttempt] = React.useState(0);
+
+    React.useEffect(() => {
+      const controller = new AbortController();
+      let timedOut = false;
+      setLoading(true);
+      setMessage("");
+      const timer = setTimeout(() => { timedOut = true; controller.abort(); },2500);
+
+      async function load() {
+        try {
+          const response = await fetch(API_URL,{signal:controller.signal});
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const data = await response.json();
+          if (!Array.isArray(data)) throw new Error("Expected a JSON array.");
+          if (!controller.signal.aborted) {
+            setProjects(data);
+            setSource("Node API");
+          }
+        } catch (error) {
+          if (error.name === "AbortError" && !timedOut) return;
+          if (!controller.signal.aborted || timedOut) {
+            setProjects(FALLBACK);
+            setSource("Bundled fallback");
+            setMessage(timedOut ? "The local API timed out." : "API unavailable: " + error.message);
+          }
+        } finally {
+          clearTimeout(timer);
+          if (!controller.signal.aborted || timedOut) setLoading(false);
+        }
+      }
+      load();
+      return () => { clearTimeout(timer); controller.abort(); };
+    },[attempt]);
+
+    const categories = ["All",...new Set(projects.map(p=>p.category).filter(Boolean))];
+    const visible = projects.filter(p=>filter==="All" || p.category===filter);
+    return h(React.Fragment,null,
+      h("div",{className:"toolbar"},
+        h("label",{htmlFor:"project-filter"},"Filter projects"),
+        h("select",{id:"project-filter",value:filter,onChange:e=>setFilter(e.target.value)},
+          categories.map(c=>h("option",{key:c,value:c},c==="All"?"All categories":c))),
+        h("span",{className:"chip"},loading?"Connecting…":"Source: "+source),
+        h("button",{className:"btn primary",type:"button",disabled:loading,onClick:()=>setAttempt(n=>n+1)},"↻ Retry API request")
+      ),
+      loading ? h("div",{className:"empty",role:"status"},"Loading project data from localhost:3000…") : null,
+      !loading && message ? h("div",{className:"status warn",role:"status"},message+" Showing fallback data.") : null,
+      !loading && !message ? h("div",{className:"status",role:"status"},"Connected. These project cards came from projects.json through my Node.js server.") : null,
+      h("div",{className:"grid"},!loading ? visible.map(p=>
+        h("article",{className:"project",key:p.id},
+          h("h3",null,p.title),
+          h("p",null,p.description),
+          h("div",{className:"project-tags"},(p.technologies||[]).map(t=>h("span",{key:t},t))),
+          h("a",{href:p.github,target:"_blank",rel:"noopener noreferrer"},"View source ↗")
+        )
+      ) : null),
+      !loading && visible.length===0 ? h("div",{className:"empty"},"No projects match this category.") : null,
+      h("p",null,projects.length+" projects available.")
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("app")).render(h(App));
+})();
+</script>
+</body>
+</html>
