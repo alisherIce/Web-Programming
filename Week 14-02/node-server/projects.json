@@ -1,26 +1,40 @@
 [
-    {
-        "id": 1,
-        "title": "Student Budget Tracker",
-        "description": "A web application for tracking income, expenses, and monthly budgets.",
-        "technologies": ["HTML", "CSS", "JavaScript"],
-        "category": "Frontend",
-        "github": "https://github.com/sushant0101n-gif/team-4-project"
-    },
-    {
-        "id": 2,
-        "title": "Node.js Server",
-        "description": "A Node.js HTTP server using built-in modules, routes, and JSON file handling.",
-        "technologies": ["Node.js", "JavaScript", "HTTP", "File System"],
-        "category": "Backend",
-        "github": "https://github.com/sushant0101n-gif/web-programming-202537254-/tree/main/week14_2/node-server"
-    },
-    {
-        "id": 3,
-        "title": "React Portfolio",
-        "description": "My personal portfolio showcasing my skills, projects, and learning journey.",
-        "technologies": ["React", "JavaScript", "CSS"],
-        "category": "Frontend",
-        "github": "https://github.com/sushant0101n-gif/portfolio"
-    }
+  {
+    "id": 1,
+    "title": "FindIt AI",
+    "description": "A lost-and-found web application for reporting items and finding possible matches.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "Supabase"
+    ],
+    "category": "Full Stack",
+    "github": "https://github.com/alisherIce/FindIt-AI"
+  },
+  {
+    "id": 2,
+    "title": "TaskFlow",
+    "description": "A cloud-native task manager developed with Docker and Kubernetes for Cloud Design coursework.",
+    "technologies": [
+      "FastAPI",
+      "Docker",
+      "Kubernetes",
+      "JavaScript"
+    ],
+    "category": "Cloud",
+    "github": "https://github.com/alisherIce/Cloud-Design"
+  },
+  {
+    "id": 3,
+    "title": "Web Programming Portfolio",
+    "description": "My course archive and portfolio containing weekly assignments and practice projects.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "Frontend",
+    "github": "https://github.com/alisherIce/Web-Programming"
+  }
 ]
