@@ -37,13 +37,17 @@
 </section>
 <section class="panel" aria-labelledby="run-title">
 <div class="eyebrow">RUN IT LOCALLY</div><h2 id="run-title">How to test the real API</h2>
-<pre><code>cd "Week 14-02/node-server"
+<pre><code># Terminal 1: start the Node API from its own folder
+cd "Week 14-02/node-server"
 npm install
 npm start
 
-# Open this page from a local web server,
-# then click "Retry API request".</code></pre>
-<p>The Node server already exposes <code>/projects</code>, reads <code>projects.json</code>, and sends an <code>application/json</code> response. Its CORS allow-list includes the GitHub Pages origin and the local Vite development origin.</p>
+# Terminal 2: from the Web-Programming repository root
+python3 -m http.server 5500
+
+# Open:
+# http://localhost:5500/Week%2014-02/homework.html</code></pre>
+<p>The Node server exposes <code>/projects</code>, reads <code>projects.json</code>, and sends an <code>application/json</code> response. Its CORS allow-list includes the published GitHub Pages origin, the local Vite origin, and <code>http://localhost:5500</code> for this local portfolio preview.</p>
 </section>
 <section class="panel" aria-labelledby="code-title">
 <div class="eyebrow">KEY REACT PATTERN</div><h2 id="code-title">The important part</h2>
