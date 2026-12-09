@@ -9,7 +9,8 @@ const server = http.createServer((req, res) => {
 
     const allowedOrigins = [
         'https://alisherice.github.io',
-        'http://localhost:5173'
+        'http://localhost:5173',
+        'http://localhost:5500'
     ];
 
     const origin = req.headers.origin;
