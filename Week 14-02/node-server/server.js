@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3000;
 const server = http.createServer((req, res) => {
 
     const allowedOrigins = [
-        'https://sushant0101n-gif.github.io',
+        'https://alisherice.github.io',
         'http://localhost:5173'
     ];
 
