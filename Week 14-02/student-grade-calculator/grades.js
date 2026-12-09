@@ -1,44 +1,63 @@
+const fs = require('fs/promises');
+const path = require('path');
 
-const fs = require('fs');
+// Optional command-line argument: node grades.js students.json
+const inputName = process.argv[2] || 'students.json';
+const inputPath = path.resolve(__dirname, inputName);
+const outputPath = path.join(__dirname, 'grades.json');
 
-// 1. Read students.json
-const data = fs.readFileSync('students.json', 'utf8');
+function getLetterGrade(average) {
+    if (average >= 90) return 'A';
+    if (average >= 80) return 'B';
+    if (average >= 70) return 'C';
+    if (average >= 60) return 'D';
+    return 'F';
+}
 
-// 2. Convert JSON into JavaScript data
-const students = JSON.parse(data);
+async function calculateGrades() {
+    try {
+        // Read JSON asynchronously so the process is not blocked while waiting.
+        const fileContent = await fs.readFile(inputPath, 'utf8');
+        const students = JSON.parse(fileContent);
 
-// 3. Calculate average and assign grades
-const results = students.map(student => {
+        if (!Array.isArray(students)) {
+            throw new Error('The input JSON must contain an array of students.');
+        }
 
-    const total = student.scores.reduce((sum, score) => sum + score, 0);
+        const results = students.map((student) => {
+            if (!student.name || !Array.isArray(student.scores) || student.scores.length === 0) {
+                throw new Error('Each student needs a name and at least one score.');
+            }
 
-    const average = total / student.scores.length;
+            const validScores = student.scores.every(
+                (score) => Number.isFinite(score) && score >= 0 && score <= 100
+            );
 
-    let grade;
+            if (!validScores) {
+                throw new Error(`Scores for ${student.name} must be numbers from 0 to 100.`);
+            }
 
-    if (average >= 90) {
-        grade = 'A';
-    } else if (average >= 80) {
-        grade = 'B';
-    } else if (average >= 70) {
-        grade = 'C';
-    } else if (average >= 60) {
-        grade = 'D';
-    } else {
-        grade = 'F';
+            const total = student.scores.reduce((sum, score) => sum + score, 0);
+            const average = total / student.scores.length;
+
+            return {
+                name: student.name,
+                scores: student.scores,
+                average: Number(average.toFixed(2)),
+                grade: getLetterGrade(average)
+            };
+        });
+
+        // Save the calculated result as formatted JSON.
+        await fs.writeFile(outputPath, JSON.stringify(results, null, 2), 'utf8');
+
+        console.log('Week 14 · Student Grade Calculator');
+        console.table(results);
+        console.log(`Saved ${results.length} student records to grades.json`);
+    } catch (error) {
+        console.error('Grade calculation failed:', error.message);
+        process.exitCode = 1;
     }
+}
 
-    return {
-        name: student.name,
-        average: average.toFixed(2),
-        grade: grade
-    };
-});
-
-// 4. Write results to grades.json
-fs.writeFileSync('grades.json', JSON.stringify(results, null, 2));
-
-// 5. Print formatted table
-console.table(results);
-
-console.log('Results saved to grades.json!');
+calculateGrades();
